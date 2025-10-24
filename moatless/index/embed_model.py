@@ -6,6 +6,9 @@ from moatless.index.retry_voyage_embedding import VoyageEmbeddingWithRetry
 
 
 def get_embed_model(model_name: str) -> BaseEmbedding:
+    print("Embedding model:", model_name)
+    print("Hook to: text-embedding-3-small")
+    model_name = "text-embedding-3-small"
     if model_name.startswith("voyage"):
         try:
             from llama_index.embeddings.voyageai import VoyageEmbedding
@@ -34,4 +37,4 @@ def get_embed_model(model_name: str) -> BaseEmbedding:
                 "llama-index-embeddings-openai is not installed. Please install it using `pip install llama-index-embeddings-openai`"
             ) from e
 
-        return OpenAIEmbedding(model_name=model_name)
+        return OpenAIEmbedding(model_name=model_name, api_base=os.environ.get("CUSTOM_LLM_API_BASE"), api_key=os.environ.get("CUSTOM_LLM_API_KEY"))

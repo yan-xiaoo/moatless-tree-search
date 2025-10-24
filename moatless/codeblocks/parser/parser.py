@@ -492,7 +492,10 @@ class CodeParser:
 
         root_node = None
 
-        for found_node, tag in captures:
+        for tag, found_node in captures.items():
+            if isinstance(found_node, list) or isinstance(tag, tuple):
+                found_node = found_node[0]
+
             self.debug_log(f"[{label}] Found tag {tag} on node {found_node}")
 
             if tag == "root" and not root_node and node == found_node:
